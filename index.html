@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Como estou">
+<title>Como estou agora</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f7;color:#1d1d1f;min-height:100vh}
+.app{max-width:500px;margin:0 auto;padding:1.25rem 1rem 3rem}
+.hdr{margin-bottom:1.25rem}
+.hdr h1{font-size:20px;font-weight:600;color:#1d1d1f}
+.hdr p{font-size:13px;color:#6e6e73;margin-top:3px}
+.tab-bar{display:flex;gap:3px;background:#e5e5ea;border-radius:10px;padding:3px;margin-bottom:1.25rem}
+.tab{flex:1;padding:7px 3px;border:none;background:transparent;border-radius:8px;font-size:11px;font-weight:500;cursor:pointer;color:#6e6e73;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:3px;font-family:inherit}
+.tab.active{background:#fff;color:#1d1d1f;box-shadow:0 1px 3px rgba(0,0,0,0.12)}
+.card{background:#fff;border-radius:14px;padding:1.1rem;margin-bottom:.85rem;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.slabel{font-size:11px;font-weight:600;color:#6e6e73;text-transform:uppercase;letter-spacing:.06em;margin-bottom:9px}
+.emotion-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.ebtn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 3px;background:#f5f5f7;border:1.5px solid transparent;border-radius:10px;cursor:pointer;transition:all .15s;font-size:11px;color:#6e6e73;font-family:inherit}
+.ebtn:active{transform:scale(.96)}
+.ebtn .icon{font-size:22px}
+.ebtn.sel{background:#eeedfe;border-color:#7f77dd;color:#3c3489}
+.irow{display:flex;gap:6px}
+.ibtn{flex:1;padding:9px 4px;background:#f5f5f7;border:1.5px solid transparent;border-radius:10px;cursor:pointer;font-size:13px;font-weight:500;color:#6e6e73;text-align:center;transition:all .15s;font-family:inherit}
+.ibtn:active{transform:scale(.96)}
+.ibtn.s1{background:#e1f5ee;border-color:#1d9e75;color:#085041}
+.ibtn.s2{background:#faeeda;border-color:#ba7517;color:#633806}
+.ibtn.s3{background:#fcebeb;border-color:#e24b4a;color:#791f1f}
+textarea{width:100%;min-height:70px;resize:none;padding:10px 12px;font-size:14px;font-family:inherit;color:#1d1d1f;background:#f5f5f7;border:1.5px solid transparent;border-radius:10px;outline:none;line-height:1.5;margin-top:4px;-webkit-appearance:none}
+textarea:focus{border-color:#7f77dd;background:#fff}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tbtn{padding:9px 5px;background:#f5f5f7;border:1.5px solid transparent;border-radius:10px;cursor:pointer;font-size:12px;color:#6e6e73;text-align:center;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:4px;font-family:inherit}
+.tbtn:active{transform:scale(.96)}
+.tbtn.sel{background:#e1f5ee;border-color:#1d9e75;color:#085041}
+.savebtn{width:100%;padding:14px;background:#534ab7;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:.85rem;font-family:inherit;-webkit-appearance:none}
+.savebtn:active{transform:scale(.98);background:#3c3489}
+.savebtn:disabled{background:#e5e5ea;color:#aeaeb2;cursor:not-allowed}
+.flash{display:none;background:#e1f5ee;border:1px solid #1d9e75;border-radius:10px;padding:10px 14px;font-size:13px;color:#085041;margin-bottom:.85rem;align-items:center;gap:8px}
+.flash.show{display:flex}
+.ai-alt{background:#eeedfe;border:1px solid #afa9ec;border-radius:12px;padding:13px 15px;margin-bottom:.85rem}
+.ai-alt-label{font-size:11px;font-weight:600;color:#534ab7;margin-bottom:7px;display:flex;align-items:center;gap:5px}
+.ai-alt-text{font-size:14px;color:#3c3489;line-height:1.6;font-weight:500}
+.ai-q-box{background:#f5f5f7;border-radius:12px;padding:12px 14px;margin-bottom:.85rem}
+.ai-q-label{font-size:11px;font-weight:600;color:#6e6e73;margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.ai-q-text{font-size:13px;color:#1d1d1f;line-height:1.6;font-style:italic}
+.hitem{padding:12px 14px;background:#fff;border-radius:12px;margin-bottom:8px;box-shadow:0 1px 3px rgba(0,0,0,0.07)}
+.hmeta{display:flex;align-items:center;gap:7px;margin-bottom:5px;flex-wrap:wrap}
+.etag{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:#eeedfe;color:#3c3489}
+.itag{font-size:11px;padding:3px 9px;border-radius:99px}
+.htime{font-size:11px;color:#aeaeb2;margin-left:auto}
+.hthought{font-size:13px;color:#1d1d1f;line-height:1.5}
+.empty{text-align:center;padding:2.5rem 1rem;color:#aeaeb2;font-size:14px}
+.empty-icon{font-size:36px;display:block;margin-bottom:10px}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:.85rem}
+.scard{background:#fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.snum{font-size:24px;font-weight:600;color:#1d1d1f}
+.slbl2{font-size:11px;color:#6e6e73;margin-top:2px}
+.cctr{font-size:11px;color:#aeaeb2;text-align:right;margin-top:4px}
+.abc-row{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.abc-field label{font-size:12px;color:#6e6e73;display:block;margin-bottom:3px;font-weight:500}
+.abc-field input{width:100%;padding:9px 11px;font-size:13px;font-family:inherit;color:#1d1d1f;background:#f5f5f7;border:1.5px solid transparent;border-radius:10px;outline:none;-webkit-appearance:none}
+.abc-field input:focus{border-color:#7f77dd;background:#fff}
+.remind-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.remind-row label{font-size:13px;color:#6e6e73;min-width:50px}
+.remind-row input[type=time]{padding:7px 10px;font-size:13px;font-family:inherit;color:#1d1d1f;background:#f5f5f7;border:1.5px solid transparent;border-radius:10px;outline:none;-webkit-appearance:none}
+.rbtn{padding:8px 16px;background:#f5f5f7;border:1.5px solid transparent;border-radius:10px;cursor:pointer;font-size:13px;color:#6e6e73;transition:all .15s;font-family:inherit}
+.rbtn.active{background:#e1f5ee;border-color:#1d9e75;color:#085041}
+.expbtn{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#f5f5f7;border:1.5px solid transparent;border-radius:10px;cursor:pointer;font-size:13px;color:#1d1d1f;transition:all .15s;width:100%;margin-top:8px;font-family:inherit}
+.expbtn:active{background:#e5e5ea}
+.expbtn.danger{color:#a32d2d}
+.edu-card{background:#fff;border-radius:14px;padding:1.1rem;margin-bottom:.85rem;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.edu-pattern-tag{display:inline-block;font-size:11px;font-weight:600;padding:4px 11px;border-radius:99px;background:#faeeda;color:#633806;margin-bottom:9px}
+.edu-body{font-size:13px;color:#6e6e73;line-height:1.7}
+.edu-strategy{background:#e1f5ee;border-radius:10px;padding:11px 13px;margin-top:11px;font-size:13px;color:#085041;line-height:1.6}
+.edu-strategy-label{font-size:11px;font-weight:600;color:#0f6e56;margin-bottom:5px}
+.bar-wrap{flex:1;background:#e5e5ea;border-radius:4px;height:7px;overflow:hidden}
+.bar-fill-purple{background:#7f77dd;height:100%;border-radius:4px;transition:width .4s}
+.bar-fill-teal{background:#1d9e75;height:100%;border-radius:4px;transition:width .4s}
+.loading-txt{font-size:13px;color:#534ab7;display:flex;align-items:center;gap:6px}
+svg.icon-sm{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:4px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hdr">
+    <h1>Como estou agora</h1>
+    <p>Registro de pensamentos e emoções</p>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab active" id="tab-reg" onclick="showTab('reg')">✏️ Registrar</button>
+    <button class="tab" id="tab-hist" onclick="showTab('hist')">📋 Histórico</button>
+    <button class="tab" id="tab-edu" onclick="showTab('edu')">💡 Entender</button>
+    <button class="tab" id="tab-res" onclick="showTab('res')">📊 Resumo</button>
+    <button class="tab" id="tab-cfg" onclick="showTab('cfg')">⚙️ Config</button>
+  </div>
+
+  <div id="flash" class="flash">✅ <span>Registrado!</span></div>
+
+  <div id="v-reg">
+    <div class="card">
+      <div class="slabel">Como estou me sentindo?</div>
+      <div class="emotion-grid">
+        <button class="ebtn" onclick="selEmo(this,'Ansioso')"><span class="icon">😰</span><span>Ansioso</span></button>
+        <button class="ebtn" onclick="selEmo(this,'Irritado')"><span class="icon">😤</span><span>Irritado</span></button>
+        <button class="ebtn" onclick="selEmo(this,'Triste')"><span class="icon">😔</span><span>Triste</span></button>
+        <button class="ebtn" onclick="selEmo(this,'Sobrecarr.')"><span class="icon">😵</span><span>Sobrecarr.</span></button>
+        <button class="ebtn" onclick="selEmo(this,'Tranquilo')"><span class="icon">😌</span><span>Tranquilo</span></button>
+        <button class="ebtn" onclick="selEmo(this,'Focado')"><span class="icon">🎯</span><span>Focado</span></button>
+        <button class="ebtn" onclick="selEmo(this,'Feliz')"><span class="icon">😊</span><span>Feliz</span></button>
+        <button class="ebtn" onclick="selEmo(this,'Confuso')"><span class="icon">😕</span><span>Confuso</span></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="slabel">Intensidade</div>
+      <div class="irow">
+        <button class="ibtn" onclick="selInt(this,1,'Leve')">🟢 Leve</button>
+        <button class="ibtn" onclick="selInt(this,2,'Moderada')">🟡 Moderada</button>
+        <button class="ibtn" onclick="selInt(this,3,'Intensa')">🔴 Intensa</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="slabel">O que está na minha cabeça? <span style="font-weight:400;text-transform:none;letter-spacing:0">(opcional)</span></div>
+      <textarea id="thought" maxlength="280" placeholder="Escreva o pensamento como ele apareceu..." oninput="updCtr()"></textarea>
+      <div class="cctr"><span id="ctr">0</span>/280</div>
+    </div>
+
+    <div class="card">
+      <div class="slabel">O que aconteceu antes?</div>
+      <div class="tgrid">
+        <button class="tbtn" onclick="selTrig(this,'Trabalho')">💼 Trabalho</button>
+        <button class="tbtn" onclick="selTrig(this,'Pessoas')">👥 Pessoas</button>
+        <button class="tbtn" onclick="selTrig(this,'Família')">🏠 Família</button>
+        <button class="tbtn" onclick="selTrig(this,'Barulho')">🔊 Barulho</button>
+        <button class="tbtn" onclick="selTrig(this,'Mudança')">🔄 Mudança</button>
+        <button class="tbtn" onclick="selTrig(this,'Não sei')">❓ Não sei</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="slabel">Modelo ABC <span style="font-weight:400;text-transform:none;letter-spacing:0">(opcional)</span></div>
+      <div class="abc-row">
+        <div class="abc-field"><label>A — o que aconteceu</label><input type="text" id="abc-a" placeholder="Situação ou evento" maxlength="120"></div>
+        <div class="abc-field"><label>B — o que pensei</label><input type="text" id="abc-b" placeholder="Pensamento automático" maxlength="120"></div>
+        <div class="abc-field"><label>C — o que senti ou fiz</label><input type="text" id="abc-c" placeholder="Emoção ou comportamento" maxlength="120"></div>
+        <div class="abc-field"><label>Resposta alternativa</label><input type="text" id="abc-r" placeholder="Um pensamento mais equilibrado..." maxlength="160"></div>
+      </div>
+    </div>
+
+    <button class="savebtn" id="savebtn" onclick="saveRec()" disabled>
+      ✓ Salvar registro
+    </button>
+
+    <div id="ai-alt-area" style="display:none">
+      <div class="ai-alt">
+        <div class="ai-alt-label">→ Outro jeito de ver isso</div>
+        <div class="ai-alt-text" id="ai-alt-text"></div>
+      </div>
+      <div class="ai-q-box">
+        <div class="ai-q-label">? Para refletir</div>
+        <div class="ai-q-text" id="ai-q-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="v-hist" style="display:none">
+    <div id="hist-list"></div>
+    <button class="expbtn" onclick="exportCSV()">⬇️ Exportar histórico em CSV</button>
+  </div>
+
+  <div id="v-edu" style="display:none">
+    <div id="edu-content"></div>
+  </div>
+
+  <div id="v-res" style="display:none">
+    <div class="stats-row" id="stats"></div>
+    <div class="card" id="freq-card"></div>
+    <div class="card" id="trig-card" style="margin-top:.85rem"></div>
+  </div>
+
+  <div id="v-cfg" style="display:none">
+    <div class="card">
+      <div class="slabel">Lembretes</div>
+      <p style="font-size:13px;color:#6e6e73;margin-bottom:14px;line-height:1.5">Configure horários para registrar como está. O app pedirá permissão de notificação.</p>
+      <div class="remind-row"><label>Manhã</label><input type="time" id="r-manha" value="08:00"><button class="rbtn" id="rb-manha" onclick="toggleReminder('manha')">Ativar</button></div>
+      <div class="remind-row"><label>Tarde</label><input type="time" id="r-tarde" value="14:00"><button class="rbtn" id="rb-tarde" onclick="toggleReminder('tarde')">Ativar</button></div>
+      <div class="remind-row"><label>Noite</label><input type="time" id="r-noite" value="20:00"><button class="rbtn" id="rb-noite" onclick="toggleReminder('noite')">Ativar</button></div>
+    </div>
+    <div class="card">
+      <div class="slabel">Dados</div>
+      <button class="expbtn" onclick="exportCSV()" style="margin-top:0">⬇️ Exportar CSV para sessão</button>
+      <button class="expbtn danger" onclick="clearData()">🗑️ Limpar todos os registros</button>
+    </div>
+    <div class="card">
+      <div class="slabel">Chave de API</div>
+      <p style="font-size:13px;color:#6e6e73;line-height:1.5;margin-bottom:10px">Para ativar as respostas de IA (alternativa e reflexão), insira sua chave da Anthropic abaixo.</p>
+      <div class="abc-field"><input type="password" id="api-key" placeholder="sk-ant-..." oninput="saveKey()"></div>
+      <p style="font-size:11px;color:#aeaeb2;margin-top:6px;line-height:1.4">A chave fica salva apenas neste dispositivo e nunca é enviada a terceiros.</p>
+    </div>
+    <div class="card">
+      <div class="slabel">Sobre</div>
+      <p style="font-size:13px;color:#6e6e73;line-height:1.6">App de monitoramento baseado no modelo ABC de Ellis. Desenvolvido para adultos com TEA e/ou TDAH. Dados armazenados localmente neste dispositivo.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const S={emo:null,int:null,intL:null,trig:null,recs:[]};
+try{S.recs=JSON.parse(localStorage.getItem('tm_recs')||'[]')}catch(e){}
+
+function getKey(){return localStorage.getItem('tm_apikey')||'';}
+function saveKey(){localStorage.setItem('tm_apikey',document.getElementById('api-key').value.trim());}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  const k=getKey();
+  if(k)document.getElementById('api-key').value=k;
+});
+
+function selEmo(btn,n){document.querySelectorAll('.ebtn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');S.emo=n;chkReady();}
+function selInt(btn,l,n){document.querySelectorAll('.ibtn').forEach(b=>b.classList.remove('s1','s2','s3'));btn.classList.add('s'+l);S.int=n;S.intL=l;chkReady();}
+function selTrig(btn,n){document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');S.trig=n;}
+function updCtr(){document.getElementById('ctr').textContent=document.getElementById('thought').value.length;}
+function chkReady(){document.getElementById('savebtn').disabled=!(S.emo&&S.int);}
+
+async function saveRec(){
+  const now=new Date();
+  const rec={
+    emo:S.emo,int:S.int,intL:S.intL,trig:S.trig||'',
+    thought:document.getElementById('thought').value.trim(),
+    abcA:document.getElementById('abc-a').value.trim(),
+    abcB:document.getElementById('abc-b').value.trim(),
+    abcC:document.getElementById('abc-c').value.trim(),
+    abcR:document.getElementById('abc-r').value.trim(),
+    time:now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),
+    date:now.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),
+    ts:now.getTime()
+  };
+  S.recs.unshift(rec);
+  try{localStorage.setItem('tm_recs',JSON.stringify(S.recs))}catch(e){}
+  const prev={emo:S.emo,int:S.int,trig:S.trig,thought:rec.thought,abcB:rec.abcB};
+  document.querySelectorAll('.ebtn').forEach(b=>b.classList.remove('sel'));
+  document.querySelectorAll('.ibtn').forEach(b=>b.classList.remove('s1','s2','s3'));
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('sel'));
+  ['thought','abc-a','abc-b','abc-c','abc-r'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('ctr').textContent='0';
+  S.emo=null;S.int=null;S.intL=null;S.trig=null;chkReady();
+  const fl=document.getElementById('flash');
+  fl.classList.add('show');setTimeout(()=>fl.classList.remove('show'),2200);
+  await genAI(prev);
+}
+
+async function genAI(r){
+  const key=getKey();
+  const area=document.getElementById('ai-alt-area');
+  const altEl=document.getElementById('ai-alt-text');
+  const qEl=document.getElementById('ai-q-text');
+  area.style.display='block';
+  if(!key){
+    altEl.textContent='Configure sua chave de API na aba Config para ativar esta função.';
+    qEl.textContent='';return;
+  }
+  altEl.innerHTML='<span class="loading-txt">⏳ Gerando...</span>';
+  qEl.innerHTML='';
+  const prompt=`Paciente adulto com TEA/TDAH registrou:
+Emoção: ${r.emo} (${r.int})
+Gatilho: ${r.trig||'não informado'}
+Pensamento: "${r.thought||'não informado'}"
+Crença automática: "${r.abcB||'não informado'}"
+
+Responda APENAS com JSON válido, sem markdown, sem texto fora do JSON:
+{
+  "alternativa": "uma frase curta e direta com um ponto de vista alternativo concreto. Linguagem simples, sem metáforas. Máx 2 frases.",
+  "socratica": "uma pergunta socrática curta para examinar o pensamento com curiosidade. Máx 1 frase. Não comece com Você."
+}`;
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:400,messages:[{role:'user',content:prompt}]})
+    });
+    const data=await resp.json();
+    if(data.error){altEl.textContent='Chave de API inválida ou expirada.';qEl.textContent='';return;}
+    const raw=data.content?.map(i=>i.text||'').join('')||'';
+    const parsed=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    altEl.textContent=parsed.alternativa||'';
+    qEl.textContent=parsed.socratica||'';
+  }catch(e){altEl.textContent='Não foi possível gerar uma resposta agora.';qEl.textContent='';}
+}
+
+function showTab(t){
+  ['reg','hist','edu','res','cfg'].forEach(x=>{
+    document.getElementById('v-'+x).style.display=x===t?'block':'none';
+    document.getElementById('tab-'+x).classList.toggle('active',x===t);
+  });
+  if(t==='hist')renderHist();
+  if(t==='edu')renderEdu();
+  if(t==='res')renderRes();
+}
+
+const iColors={1:{bg:'#e1f5ee',c:'#085041'},2:{bg:'#faeeda',c:'#633806'},3:{bg:'#fcebeb',c:'#791f1f'}};
+
+function renderHist(){
+  const el=document.getElementById('hist-list');
+  if(!S.recs.length){el.innerHTML='<div class="empty"><span class="empty-icon">📋</span>Nenhum registro ainda.</div>';return;}
+  el.innerHTML=S.recs.map(r=>{
+    const ic=iColors[r.intL]||iColors[1];
+    const hasABC=r.abcA||r.abcB||r.abcC||r.abcR;
+    return`<div class="hitem">
+      <div class="hmeta">
+        <span class="etag">${r.emo}</span>
+        <span class="itag" style="background:${ic.bg};color:${ic.c}">${r.int}</span>
+        ${r.trig?`<span style="font-size:11px;color:#aeaeb2">${r.trig}</span>`:''}
+        <span class="htime">${r.date} ${r.time}</span>
+      </div>
+      ${r.thought?`<div class="hthought">${r.thought}</div>`:''}
+      ${hasABC?`<div style="margin-top:7px;padding-top:7px;border-top:1px solid #f0f0f0">
+        ${r.abcA?`<div style="font-size:12px;color:#6e6e73">A: ${r.abcA}</div>`:''}
+        ${r.abcB?`<div style="font-size:12px;color:#6e6e73">B: ${r.abcB}</div>`:''}
+        ${r.abcC?`<div style="font-size:12px;color:#6e6e73">C: ${r.abcC}</div>`:''}
+        ${r.abcR?`<div style="font-size:12px;color:#3c3489;margin-top:3px">Alternativa: ${r.abcR}</div>`:''}
+      </div>`:''}
+    </div>`;
+  }).join('');
+}
+
+async function renderEdu(){
+  const el=document.getElementById('edu-content');
+  if(!S.recs.length){el.innerHTML='<div class="empty"><span class="empty-icon">💡</span>Faça alguns registros primeiro.<br>Esta aba analisa seus padrões.</div>';return;}
+  const key=getKey();
+  if(!key){el.innerHTML='<div class="empty"><span class="empty-icon">🔑</span>Configure sua chave de API na aba Config para ativar esta função.</div>';return;}
+  el.innerHTML='<div class="empty"><span class="empty-icon">⏳</span>Analisando seus padrões...</div>';
+  const freq={};S.recs.forEach(r=>{freq[r.emo]=(freq[r.emo]||0)+1});
+  const top3=Object.keys(freq).sort((a,b)=>freq[b]-freq[a]).slice(0,3);
+  const thoughts=S.recs.filter(r=>r.thought||r.abcB).slice(0,8).map(r=>r.thought||r.abcB).join(' | ');
+  const prompt=`Paciente adulto com TEA/TDAH. Registros recentes:
+Emoções mais frequentes: ${top3.join(', ')}
+Total de registros: ${S.recs.length}
+Amostras de pensamentos: "${thoughts||'não disponíveis'}"
+
+Identifique até 2 padrões cognitivos presentes.
+Responda APENAS com JSON válido, sem markdown:
+{"padroes":[{"nome":"nome do padrão","descricao":"explicação em linguagem simples. Máx 3 frases. Sem jargão técnico.","estrategia":"estratégia prática e concreta para o dia a dia. Linguagem direta. Máx 3 frases."}]}`;
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,messages:[{role:'user',content:prompt}]})
+    });
+    const data=await resp.json();
+    if(data.error){el.innerHTML='<div class="empty">Chave de API inválida.</div>';return;}
+    const raw=data.content?.map(i=>i.text||'').join('')||'';
+    const parsed=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    if(!parsed.padroes||!parsed.padroes.length){el.innerHTML='<div class="empty">Continue registrando para identificar padrões.</div>';return;}
+    el.innerHTML=`<div style="margin-bottom:1rem"><p style="font-size:13px;color:#6e6e73;line-height:1.6">Baseado nos seus <strong style="color:#1d1d1f;font-weight:600">${S.recs.length} registros</strong>. Leve para sua próxima sessão.</p></div>`
+      +parsed.padroes.map(p=>`<div class="edu-card">
+        <span class="edu-pattern-tag">${p.nome}</span>
+        <div class="edu-body">${p.descricao}</div>
+        <div class="edu-strategy"><div class="edu-strategy-label">✅ O que fazer</div>${p.estrategia}</div>
+      </div>`).join('');
+  }catch(e){el.innerHTML='<div class="empty">Não foi possível analisar agora. Tente novamente.</div>';}
+}
+
+function renderRes(){
+  const total=S.recs.length;
+  const today=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+  const todayCt=S.recs.filter(r=>r.date===today).length;
+  const freq={};S.recs.forEach(r=>{freq[r.emo]=(freq[r.emo]||0)+1});
+  const most=Object.keys(freq).sort((a,b)=>freq[b]-freq[a])[0]||'—';
+  document.getElementById('stats').innerHTML=`
+    <div class="scard"><div class="snum">${total}</div><div class="slbl2">Total</div></div>
+    <div class="scard"><div class="snum">${todayCt}</div><div class="slbl2">Hoje</div></div>
+    <div class="scard"><div class="snum" style="font-size:15px;padding-top:6px">${most}</div><div class="slbl2">Mais frequente</div></div>`;
+  const sorted=Object.keys(freq).sort((a,b)=>freq[b]-freq[a]);
+  const maxF=sorted.length?freq[sorted[0]]:1;
+  document.getElementById('freq-card').innerHTML='<div class="slabel">Emoções</div>'+
+    (!sorted.length?'<p style="font-size:13px;color:#6e6e73;padding-top:6px">Nenhum dado.</p>':
+    sorted.map(e=>`<div style="display:flex;align-items:center;gap:9px;margin-bottom:9px">
+      <span style="font-size:13px;min-width:90px;color:#1d1d1f">${e}</span>
+      <div class="bar-wrap"><div class="bar-fill-purple" style="width:${Math.round((freq[e]/maxF)*100)}%"></div></div>
+      <span style="font-size:12px;color:#6e6e73;min-width:18px;text-align:right">${freq[e]}</span>
+    </div>`).join(''));
+  const tf={};S.recs.forEach(r=>{if(r.trig)tf[r.trig]=(tf[r.trig]||0)+1});
+  const ts=Object.keys(tf).sort((a,b)=>tf[b]-tf[a]);
+  const maxT=ts.length?tf[ts[0]]:1;
+  document.getElementById('trig-card').innerHTML='<div class="slabel">Gatilhos</div>'+
+    (!ts.length?'<p style="font-size:13px;color:#6e6e73;padding-top:6px">Nenhum dado.</p>':
+    ts.map(t=>`<div style="display:flex;align-items:center;gap:9px;margin-bottom:9px">
+      <span style="font-size:13px;min-width:70px;color:#1d1d1f">${t}</span>
+      <div class="bar-wrap"><div class="bar-fill-teal" style="width:${Math.round((tf[t]/maxT)*100)}%"></div></div>
+      <span style="font-size:12px;color:#6e6e73;min-width:18px;text-align:right">${tf[t]}</span>
+    </div>`).join(''));
+}
+
+const rStates={manha:false,tarde:false,noite:false};
+const rTimers={};
+
+async function toggleReminder(k){
+  if(!('Notification' in window)){alert('Notificações não disponíveis neste navegador.');return;}
+  if(Notification.permission==='default'){const p=await Notification.requestPermission();if(p!=='granted'){alert('Permissão negada.');return;}}
+  if(Notification.permission!=='granted'){alert('Permissão necessária. Habilite nas configurações do navegador.');return;}
+  rStates[k]=!rStates[k];
+  const btn=document.getElementById('rb-'+k);
+  if(rStates[k]){btn.classList.add('active');btn.textContent='Ativado ✓';scheduleReminder(k,document.getElementById('r-'+k).value);}
+  else{btn.classList.remove('active');btn.textContent='Ativar';if(rTimers[k])clearTimeout(rTimers[k]);}
+}
+
+function scheduleReminder(k,timeStr){
+  if(rTimers[k])clearTimeout(rTimers[k]);
+  const[h,m]=timeStr.split(':').map(Number);
+  const now=new Date(),target=new Date();
+  target.setHours(h,m,0,0);
+  if(target<=now)target.setDate(target.getDate()+1);
+  rTimers[k]=setTimeout(()=>{
+    if(rStates[k]){
+      try{new Notification('Como estou agora?',{body:'Hora de registrar seus pensamentos.'})}catch(e){}
+      scheduleReminder(k,timeStr);
+    }
+  },target-now);
+}
+
+function exportCSV(){
+  if(!S.recs.length){alert('Nenhum registro para exportar.');return;}
+  const h='Data,Hora,Emoção,Intensidade,Gatilho,Pensamento,ABC-A,ABC-B,ABC-C,Resposta alternativa\n';
+  const rows=S.recs.map(r=>[r.date,r.time,r.emo,r.int,r.trig||'',
+    `"${(r.thought||'').replace(/"/g,'""')}"`,
+    `"${(r.abcA||'').replace(/"/g,'""')}"`,
+    `"${(r.abcB||'').replace(/"/g,'""')}"`,
+    `"${(r.abcC||'').replace(/"/g,'""')}"`,
+    `"${(r.abcR||'').replace(/"/g,'""')}"`
+  ].join(',')).join('\n');
+  const blob=new Blob(['\uFEFF'+h+rows],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='pensamentos_'+new Date().toLocaleDateString('pt-BR').replace(/\//g,'-')+'.csv';
+  a.click();
+}
+
+function clearData(){
+  if(!confirm('Apagar todos os registros? Essa ação não pode ser desfeita.'))return;
+  S.recs=[];try{localStorage.removeItem('tm_recs')}catch(e){}alert('Registros apagados.');
+}
+</script>
+</body>
+</html>
